@@ -89,7 +89,8 @@ description = "Draw Every Design & Build The Gallery In dist/gallery"
 usage = 'arg "[recipe]" var=#true help="Only these recipes"'
 run = '''
 engine=$(command -v podman || command -v docker)
-"$engine" run --rm --init --security-opt label=disable --volume "$PWD:/repo" --workdir /repo --entrypoint ruby \
+# Recipes draw sample data, so requests to the default Home Assistant address fail at once instead of timing out.
+"$engine" run --rm --init --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --security-opt label=disable --volume "$PWD:/repo" --workdir /repo --entrypoint ruby \
   docker.io/trmnl/trmnlp gallery/build.rb ${usage_recipe:-}
 '''
 
@@ -98,7 +99,8 @@ description = "Preview A Recipe On http://localhost:4567"
 usage = 'arg "<recipe>"'
 run = '''
 engine=$(command -v podman || command -v docker)
-"$engine" run --rm --init --interactive --publish 127.0.0.1:4567:4567 --security-opt label=disable \
+# As in the gallery, the default Home Assistant address fails at once instead of timing out.
+"$engine" run --rm --init --interactive --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --publish 127.0.0.1:4567:4567 --security-opt label=disable \
   --volume "$PWD:/repo" --workdir "/repo/recipes/$usage_recipe" docker.io/trmnl/trmnlp serve
 '''
 

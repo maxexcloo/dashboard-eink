@@ -47,19 +47,22 @@ share(recipes, 4) do |some|
   some.each { system("trmnlp", "build", "--quiet", "--dir", "recipes/#{it[:slug]}", exception: true) }
 end
 
-# Drawing mostly waits for fonts and photos, so there are more browsers than cores.
-share(recipes.product(SIZES).shuffle, 8) do |some|
+# Drawing keeps a core busy, so there is one browser for each of the runner's four.
+share(recipes.product(SIZES).shuffle, 4) do |some|
   driver = TRMNLP::FirefoxDriver.build
   screenshot = TRMNLP::Screenshot.new(pool: nil)
+  # Opened from one address, pages share the framework's 19 MB stylesheet and the fonts; a blank page would load them again for every design.
+  page = "/tmp/#{Process.pid}.html"
   some.each do |recipe, (width, height)|
     folder = "#{OUT}/#{recipe[:slug]}"
     html = File.read("recipes/#{recipe[:slug]}/_build/full.html")
     FileUtils.mkdir_p(folder)
     recipe[:styles].each do |_, key|
       design = html.sub(/data-style="[^"]*"/, %(data-style="&quot;#{key}&quot;"))
+      File.write(page, "\uFEFF#{design}") # the mark says it is UTF-8, as the page itself does not
       tries = 0
       begin
-        screenshot.show(driver, design, width, height, wait_for: "document.readyState === 'complete'", wait_for_timeout: 20)
+        screenshot.show(driver, design, width, height, wait_for: "document.readyState === 'complete'", wait_for_timeout: 20, url: "file://#{page}")
       rescue TRMNLP::RenderError, Selenium::WebDriver::Error::WebDriverError, IOError # a photo or font that never arrived, or a browser that died
         raise if (tries += 1) == 3
         driver.quit rescue nil
