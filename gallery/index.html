@@ -254,6 +254,19 @@
       outline: 2px solid var(--ink);
       background: #fff;
     }
+    .loading {
+      background: var(--line);
+      animation: loading 1s infinite alternate;
+    }
+    @keyframes loading {
+      to {
+        opacity: 0.5;
+      }
+    }
+    .failed {
+      background: var(--wash);
+      color: var(--soft);
+    }
     .open:hover .plate {
       outline-width: 4px;
     }
@@ -380,17 +393,24 @@
     let size = sizes[0],
       shown = []; // the designs on the page, in order, for Previous and Next
 
-    const plate = ({ recipe, style: [name, key] }, loading) => {
+    const plate = ({ recipe, style: [name, key] }) => {
       const [width, height] = size,
         src = `${recipe.folder || ""}${recipe.slug}/${key}-${width}x${height}.webp`;
-      return make("img", {
-        className: "plate",
-        loading,
+      let tries = 0;
+      const image = make("img", {
+        className: "plate loading",
         width,
         height,
         alt: `${recipe.name}, ${name}`,
+        onload: () => image.classList.remove("loading"),
+        // GitHub Pages now and then drops a request, which would leave the picture blank.
+        onerror: () => {
+          if (++tries < 6) setTimeout(() => (image.src = `${src}?${tries}`), 500 * tries);
+          else image.classList.replace("loading", "failed");
+        },
         src,
       });
+      return image;
     };
 
     const picked = ({ recipe, style }) => (picks[recipe.slug] || []).includes(style[1]);
@@ -421,7 +441,7 @@
         button = (text, onclick) => make("button", { className: "button", onclick }, text);
       dialog.style.setProperty("--ratio", size[0] / size[1]);
       dialog.replaceChildren(
-        plate(design, "eager"),
+        plate(design),
         make(
           "div",
           { className: "actions" },
@@ -438,7 +458,7 @@
         if (key === "ArrowRight") open(at + 1);
       };
       dialog.onclose = () => design.box.focus(); // back to the design last looked at
-      plate(shown.at((at + 1) % shown.length), "eager"); // fetch the next one early
+      plate(shown.at((at + 1) % shown.length)); // fetch the next one early
     };
     const card = (design, label) => {
       const index = shown.push(design) - 1,
@@ -450,7 +470,7 @@
         make(
           "button",
           { className: "open", ariaLabel: `Enlarge ${label}`, onclick: () => open(index) },
-          plate(design, "lazy"),
+          plate(design),
         ),
         name,
       );
@@ -466,7 +486,7 @@
       make(
         "a",
         { className: "open", href: `#${page}` },
-        plate(design, "lazy"),
+        plate(design),
         make("h3", {}, name),
         make("p", {}, text),
       );
