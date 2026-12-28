@@ -341,6 +341,7 @@
     <a class="wordmark" href="#">TRMNL Recipes</a>
     <a href="#">Recipes</a>
     <a href="#styles">Styles</a>
+    <a href="#ideas">Ideas</a>
     <a id="count" href="#picks"></a>
   </header>
   <main>
@@ -359,7 +360,7 @@
   </main>
   <dialog></dialog>
   <script>
-    const { recipes, shared, sizes } = __DATA__; // filled in by build.rb
+    const { recipes, shared, earlier, sizes } = __DATA__; // filled in by build.rb
     const $ = (selector) => document.querySelector(selector),
       make = (tag, props, ...children) => {
         const element = Object.assign(document.createElement(tag), props);
@@ -368,13 +369,20 @@
       };
     const dialog = $("dialog"),
       picks = JSON.parse(localStorage.picks || "{}"),
-      isShared = ([, key]) => shared.some((s) => s[1] === key);
+      isShared = ([, key]) => shared.some((s) => s[1] === key),
+      // Pictures only: a pick asks for the design to be built.
+      ideas = earlier.ideas.map((idea) => ({ ...idea, folder: "earlier/", styles: shared })),
+      drafts = (recipe) =>
+        (earlier.recipes[recipe.slug] || []).map((style) => ({
+          recipe: { ...recipe, folder: "earlier/" },
+          style,
+        }));
     let size = sizes[0],
       shown = []; // the designs on the page, in order, for Previous and Next
 
     const plate = ({ recipe, style: [name, key] }, loading) => {
       const [width, height] = size,
-        src = `${recipe.slug}/${key}-${width}x${height}.webp`;
+        src = `${recipe.folder || ""}${recipe.slug}/${key}-${width}x${height}.webp`;
       return make("img", {
         className: "plate",
         loading,
@@ -495,10 +503,25 @@
           ),
         ],
       }),
+      ideas: () => ({
+        title: "Ideas",
+        about:
+          "Recipes that do not exist yet, drawn with made-up data. Pick a style to ask for one.",
+        content: [
+          section(
+            "",
+            ideas.map((idea, i) =>
+              tile(idea.slug, idea.name, idea.about, {
+                recipe: idea,
+                style: shared[i % shared.length],
+              }),
+            ),
+          ),
+        ],
+      }),
       picks: () => {
-        const cards = recipes.flatMap((recipe) =>
-          recipe.styles
-            .map((style) => ({ recipe, style }))
+        const cards = [...recipes, ...ideas].flatMap((recipe) =>
+          [...recipe.styles.map((style) => ({ recipe, style })), ...drafts(recipe)]
             .filter(picked)
             .map((design) => card(design, `${recipe.name}, ${design.style[0]}`)),
         );
@@ -512,7 +535,10 @@
       },
     };
     recipes.forEach((recipe, i) => {
-      const cards = (styles) => styles.map((style) => card({ recipe, style }, style[0])),
+      const cards = (styles) =>
+          styles.map((style) =>
+            card({ recipe, style }, style[0] + (style[1] === recipe.default ? " (Default)" : "")),
+          ),
         turn = (to) => (to ? make("a", { href: `#${to.slug}` }, to.name) : "");
       pages[recipe.slug] = () => ({
         up: ["", "Recipes"],
@@ -521,6 +547,10 @@
         download: recipe.zip,
         content: [
           section(`Only for ${recipe.name}`, cards(recipe.styles.filter((s) => !isShared(s)))),
+          section(
+            "Earlier Designs, Pictures Only",
+            drafts(recipe).map((design) => card(design, design.style[0])),
+          ),
           section("Shared Styles", cards(recipe.styles.filter(isShared))),
           make(
             "nav",
@@ -531,6 +561,18 @@
         ],
       });
     });
+    for (const recipe of ideas)
+      pages[recipe.slug] = () => ({
+        up: ["ideas", "Ideas"],
+        title: recipe.name,
+        about: recipe.about,
+        content: [
+          section(
+            "",
+            shared.map((style) => card({ recipe, style }, style[0])),
+          ),
+        ],
+      });
     for (const style of shared)
       pages[`style-${style[1]}`] = () => ({
         up: ["styles", "Styles"],

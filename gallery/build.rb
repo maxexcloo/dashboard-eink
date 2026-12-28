@@ -19,19 +19,24 @@ recipes = rows.sort_by { it[2] }.map do |name, zip, slug, shows, needs|
   settings = YAML.load(files["src/settings.yml"])
   drawn_from[slug] = Digest::SHA256.hexdigest([*files.flatten, File.binread(__FILE__)].map(&:b).join("\0"))
   styles = settings["custom_fields"].find { it["keyname"] == "style" }["options"].map { it.first }
-  { slug:, name:, about: needs.empty? ? shows : "#{shows}. Needs: #{needs}", zip:, styles: }
+  live = settings["custom_fields"].find { it["keyname"] == "style" }["default"]
+  { slug:, name:, default: live, about: needs.empty? ? shows : "#{shows}. Needs: #{needs}", zip:, styles: }
 end
 shared = recipes.map { it[:styles] }.reduce(:&)
 recipes.select! { ARGV.include?(it[:slug]) } if ARGV.any?
 
+# Designs that are only pictures: first drafts, the original look and ideas for new recipes. See "Earlier Designs" in STYLE.md.
+earlier = JSON.parse(File.read("#{OUT}/earlier/index.json"))
+abort "Earlier designs name unknown recipes" unless (earlier["recipes"].keys - drawn_from.keys).empty?
+
 FileUtils.mkdir_p(OUT)
 page = File.read("gallery/index.html")
-File.write("#{OUT}/index.html", page.sub("__DATA__") { JSON.generate({ recipes:, shared:, sizes: SIZES }).gsub("<", '\u003c') })
+File.write("#{OUT}/index.html", page.sub("__DATA__") { JSON.generate({ recipes:, shared:, earlier:, sizes: SIZES }).gsub("<", '\u003c') })
 
 # A recipe's folder keeps the hash of what it was drawn from, written once all of it is drawn.
 hash_file = ->(slug) { "#{OUT}/#{slug}/.hash" }
 if ARGV.empty?
-  (Dir.children(OUT) - ["index.html"] - drawn_from.keys).each { FileUtils.rm_r("#{OUT}/#{it}") }
+  (Dir.children(OUT) - ["index.html", "earlier"] - drawn_from.keys).each { FileUtils.rm_r("#{OUT}/#{it}") }
   recipes.reject! { File.exist?(hash_file[it[:slug]]) && File.read(hash_file[it[:slug]]) == drawn_from[it[:slug]] }
 end
 recipes.each { FileUtils.rm_rf("#{OUT}/#{it[:slug]}") }
