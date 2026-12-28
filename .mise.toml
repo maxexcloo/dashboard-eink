@@ -88,6 +88,11 @@ depends = ["build"]
 description = "Draw Every Design & Build The Gallery In dist/gallery"
 usage = 'arg "[recipe]" var=#true help="Only these recipes"'
 run = '''
+# Pictures of designs that are not built, which never change, so they live on a branch of their own.
+git fetch --quiet --depth 1 origin earlier-designs-pictures
+rm -rf dist/gallery/earlier
+mkdir -p dist/gallery/earlier
+git archive FETCH_HEAD | tar -x -C dist/gallery/earlier
 engine=$(command -v podman || command -v docker)
 # Recipes draw sample data, so requests to the default Home Assistant address fail at once instead of timing out.
 "$engine" run --rm --init --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --security-opt label=disable --volume "$PWD:/repo" --workdir /repo --entrypoint ruby \

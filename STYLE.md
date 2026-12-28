@@ -107,3 +107,10 @@ recipe's own designs; `mise run build` puts the styles above in front of them:
 - Any `data-` attribute on `<main>` or a row reaches `draw`, for facts the styles do
   not show.
 - Return nothing to fall back to Quiet, for example when there is no data to draw.
+
+## Earlier Designs
+
+The gallery also shows first drafts, the original look and ideas for new recipes. These
+are only pictures, kept on the `earlier-designs-pictures` branch with an `index.json` of
+their names, and are not in any recipe's `style` options. When one gets built, add it as
+a recipe's own design and remove its pictures there.
