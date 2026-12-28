@@ -47,8 +47,8 @@ share(recipes, 4) do |some|
   some.each { system("trmnlp", "build", "--quiet", "--dir", "recipes/#{it[:slug]}", exception: true) }
 end
 
-# Drawing mostly waits for fonts and photos, so there are more browsers than cores.
-share(recipes.product(SIZES).shuffle, 8) do |some|
+# Drawing keeps a core busy, so there is one browser for each of the runner's four.
+share(recipes.product(SIZES).shuffle, 4) do |some|
   driver = TRMNLP::FirefoxDriver.build
   screenshot = TRMNLP::Screenshot.new(pool: nil)
   # Opened from one address, pages share the framework's 19 MB stylesheet and the fonts; a blank page would load them again for every design.
