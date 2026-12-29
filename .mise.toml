@@ -1,87 +1,30 @@
 [tools]
+"npm:esbuild" = "latest"
 oxlint = "latest"
 
 # Checks
 [tasks.check]
-depends = ["check:base", "check:recipes", "check:scripts"]
+depends = [
+  "check:base",
+  "check:python",
+  "check:recipes",
+  "check:scripts",
+  "test:python",
+]
 description = "Run All Checks"
 
 [tasks."check:recipes"]
 description = "Check Recipe Scripts, Symlinks, IDs & README Links"
-run = '''
-python3 - <<'PY'
-import pathlib, re, subprocess, sys
-
-root = pathlib.Path(".")
-for js in sorted([root / "home-assistant.js", *root.glob("recipes/*/src/*.js")]):
-    if js.is_file():
-        subprocess.run(["node", "--check", str(js)], check=True)
-
-recipes = sorted(p.name for p in (root / "recipes").iterdir() if p.is_dir())
-ids = {}
-for slug in recipes:
-    src = root / "recipes" / slug / "src"
-    for entry in src.iterdir():
-        if entry.is_symlink() and not entry.resolve().exists():
-            sys.exit(f"Broken symlink: {entry}")
-    settings = (src / "settings.yml").read_text()
-    match = re.search(r"^id:\s*(\S+)", settings, re.MULTILINE)
-    if not match:
-        sys.exit(f"Missing id in {src / 'settings.yml'}")
-    recipe_id = match.group(1)
-    if recipe_id in ids:
-        sys.exit(f"Duplicate recipe id {recipe_id}: {ids[recipe_id]} and {slug}")
-    ids[recipe_id] = slug
-
-readme = (root / "README.md").read_text()
-linked = sorted(set(re.findall(r"/releases/download/recipes/([^/]+)\.zip\)", readme)))
-if linked != recipes:
-    sys.exit(f"README links {linked} do not match recipes {recipes}")
-PY
-'''
+run = "python -B scripts/check_recipes.py"
 
 [tasks."check:scripts"]
 description = "Lint The Scripts Inside Templates & Pages"
-run = '''
-python3 - <<'PY'
-import pathlib, re, subprocess, sys, tempfile
-
-with tempfile.TemporaryDirectory() as scripts:
-    for page in [pathlib.Path("shared.liquid"), pathlib.Path("gallery/index.html"), *pathlib.Path("recipes").glob("*/src/full.liquid")]:
-        # Blank out everything around the scripts, so a finding's line number is the template's own.
-        parts = re.split(r"<script[^>]*>(.*?)</script>", page.read_text(), flags=re.DOTALL)
-        target = pathlib.Path(scripts, page).with_suffix(".mjs")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text("".join(part if i % 2 else "\n" * part.count("\n") for i, part in enumerate(parts)))
-    sys.exit(subprocess.run(["oxlint", "--config", pathlib.Path(".oxlintrc.json").resolve(), "--deny-warnings", "."], cwd=scripts).returncode)
-PY
-'''
+run = "python -B scripts/check_scripts.py"
 
 # Operations
 [tasks.build]
 description = "Build An Importable Zip Of Every Recipe"
-run = '''
-mkdir -p dist
-rm -f dist/*.zip
-python3 - <<'PY'
-import pathlib, re, sys, zipfile
-
-# Every recipe offers the styles in STYLE.md, ahead of its own designs.
-styles = re.findall(r"^\| (.+?) +\| `(.+?)` +\|", pathlib.Path("STYLE.md").read_text(), re.MULTILINE)
-shared = "".join(f"      - {name}: {value}\n" for name, value in styles)
-for recipe in pathlib.Path("recipes").iterdir():
-    with zipfile.ZipFile(f"dist/{recipe.name}.zip", "w") as archive:
-        archive.write(recipe / ".trmnlp.yml", ".trmnlp.yml")
-        for file in sorted((recipe / "src").iterdir()):
-            if file.name != "settings.yml":
-                archive.write(file, f"src/{file.name}")
-                continue
-            settings, found = re.subn(r"(  - keyname: style\n(?:    .*\n)*?    options:\n)", lambda match: match[1] + shared, file.read_text())
-            if not (styles and found):
-                sys.exit(f"No style options in {file}")
-            archive.writestr("src/settings.yml", settings)
-PY
-'''
+run = "python -B scripts/build.py"
 
 [tasks.gallery]
 depends = ["build"]
@@ -113,52 +56,4 @@ engine=$(command -v podman || command -v docker)
 depends = ["build"]
 description = "Update Recipes In Kuroshiro"
 usage = 'arg "<recipe>" var=#true'
-run = '''
-python3 - <<'PY'
-import io, json, os, pathlib, re, sys, urllib.request, uuid, zipfile
-
-api = os.environ["KUROSHIRO_URL"].rstrip("/") + "/api"
-
-def call(path, archive=None, method=None):
-    headers, body = {}, None
-    if archive:
-        mark = uuid.uuid4().hex
-        headers["Content-Type"] = f"multipart/form-data; boundary={mark}"
-        body = f'--{mark}\r\nContent-Disposition: form-data; name="file"; filename="a.zip"\r\nContent-Type: application/zip\r\n\r\n'.encode() + archive + f"\r\n--{mark}--\r\n".encode()
-    with urllib.request.urlopen(urllib.request.Request(api + path, body, headers, method=method)) as response:
-        return response.read()
-
-# Kuroshiro only adds a recipe zip as a new plugin, so copy that over the installed one, keeping its values, and delete it.
-# Its PATCH /plugins/:id refuses bodies over 100 KiB, which every recipe's template is, so go through a config import.
-for recipe in os.environ["usage_recipe"].split():
-    name = re.search(r"^name: (.+)$", pathlib.Path("recipes", recipe, "src/settings.yml").read_text(), re.MULTILINE)[1].strip("\"'")
-    [old] = [plugin["id"] for plugin in json.loads(call("/plugins")) if plugin["name"] == name]
-    new = json.loads(call("/plugins/import", pathlib.Path("dist", f"{recipe}.zip").read_bytes()))["plugin"]["id"]
-    try:
-        export = zipfile.ZipFile(io.BytesIO(call("/config/export")))
-        plugins = {plugin["id"]: plugin for plugin in json.loads(export.read("plugins.json"))}
-        installed, update = plugins[old], plugins[new]
-        for key, label in ("dataSources", "name"), ("fields", "keyname"), ("templates", "layout"):
-            ids = {item[label]: item["id"] for item in installed[key]}
-            installed[key] = [{**item, "id": ids.get(item[label], item["id"])} for item in update[key]]
-        installed["frameworkVersion"] = update["frameworkVersion"]
-        installed["fieldValues"] = {key: value for key, value in installed["fieldValues"].items() if key in {field["keyname"] for field in update["fields"]}}
-        archive = io.BytesIO()
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as target:
-            for entry in export.namelist():
-                if entry.startswith(f"plugins/{new}/"):
-                    target.writestr(entry.replace(new, old), export.read(entry))
-                elif entry in ("manifest.json", "settings.json"):
-                    target.writestr(entry, export.read(entry))
-                elif "/" not in entry:
-                    target.writestr(entry, json.dumps([installed] if entry == "plugins.json" else []))
-    finally:
-        call(f"/plugins/{new}", method="DELETE")
-    # A check runs the whole import and rolls it back, so nothing is saved unless it would only update this plugin.
-    check = json.loads(call("/config/import/check", archive.getvalue()))
-    if check["warnings"] or check["adds"].get("plugins") or check["overwrites"].get("plugins") != 1 or any(check["devices"].values()):
-        sys.exit(f"Stopped before changing {recipe}: {json.dumps(check)}")
-    call("/config/import", archive.getvalue())
-    print("Updated", recipe)
-PY
-'''
+run = "python -B scripts/upload.py ${usage_recipe}"
