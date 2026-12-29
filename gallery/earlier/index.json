@@ -1,0 +1,404 @@
+{
+  "recipes": {
+    "alerts": [
+      ["Ransom Note", "draft-ransom-note"],
+      ["Weather Map", "draft-weather-map"],
+      ["Little Ghosts", "draft-little-ghosts"],
+      ["Road Signs", "draft-road-signs"],
+      ["Big Number", "draft-big-number"],
+      ["Monster Battle", "draft-monster-battle"],
+      ["Warning List", "draft-warning-list"],
+      ["Original Pixel", "original"]
+    ],
+    "appliances": [
+      ["Washing Line", "draft-washing-line"],
+      ["X-Ray", "draft-x-ray"],
+      ["Napping Machines", "draft-napping-machines"],
+      ["Control Panel", "draft-control-panel"],
+      ["Flat-Pack Manual", "draft-flat-pack-manual"],
+      ["Three Drums", "draft-three-drums"],
+      ["Original Pixel", "original"]
+    ],
+    "bible-verse": [
+      ["Lighthouse", "draft-lighthouse"],
+      ["Engraved Sunrise", "draft-engraved-sunrise"],
+      ["Sleeping Lamb", "draft-sleeping-lamb"],
+      ["Manuscript", "draft-manuscript"],
+      ["Stained Glass", "draft-stained-glass"],
+      ["White on Black", "draft-white-on-black"],
+      ["Original Pixel", "original"]
+    ],
+    "calendar": [
+      ["Bookshelf", "draft-bookshelf"],
+      ["Page of a Novel", "draft-page-of-a-novel"],
+      ["Cat on the Calendar", "draft-cat-on-the-calendar"],
+      ["Ring-Bound Planner", "draft-ring-bound-planner"],
+      ["Comic Strip", "draft-comic-strip"],
+      ["Cinema Marquee", "draft-cinema-marquee"],
+      ["Piano Roll", "draft-piano-roll"],
+      ["Black & White Days", "draft-black-and-white-days"],
+      ["Dawn to Dusk", "draft-dawn-to-dusk"],
+      ["Diary", "draft-diary"],
+      ["Signs & Flip Clocks", "draft-signs-and-flip-clocks"],
+      ["Pixel Scene", "draft-pixel-scene"],
+      ["Next Up", "draft-next-up"],
+      ["Original Pixel", "original"]
+    ],
+    "city-weather": [
+      ["Passport Stamps", "draft-passport-stamps"],
+      ["Two Skylines", "draft-two-skylines"],
+      ["Sun & Sleepy Moon", "draft-sun-and-sleepy-moon"],
+      ["Day & Night", "draft-day-and-night"],
+      ["Two Halves", "draft-two-halves"],
+      ["Original Pixel", "original"]
+    ],
+    "coffee": [
+      ["Pulled Apart", "draft-pulled-apart"],
+      ["Cut Paper", "draft-cut-paper"],
+      ["Cat in a Cup", "draft-cat-in-a-cup"],
+      ["Chalkboard", "draft-chalkboard"],
+      ["Bauhaus", "draft-bauhaus"],
+      ["Still Life", "draft-still-life"],
+      ["Recipe", "draft-recipe"],
+      ["Original Pixel", "original"]
+    ],
+    "departures": [
+      ["Down the Track", "draft-down-the-track"],
+      ["Into the Mist", "draft-into-the-mist"],
+      ["Animal Stops", "draft-animal-stops"],
+      ["Transit Map", "draft-transit-map"],
+      ["The Next Hour", "draft-the-next-hour"],
+      ["Giant Minutes", "draft-giant-minutes"],
+      ["Viaduct at Night", "draft-viaduct-at-night"],
+      ["Diary", "draft-diary"],
+      ["Signs & Flip Clocks", "draft-signs-and-flip-clocks"],
+      ["Pixel Scene", "draft-pixel-scene"],
+      ["Minutes to Go", "draft-minutes-to-go"],
+      ["Original Pixel", "original"]
+    ],
+    "dogs": [
+      ["Best in Show", "draft-best-in-show"],
+      ["Mounted Print", "draft-mounted-print"],
+      ["Floppy Ears", "draft-floppy-ears"],
+      ["Big Photo", "draft-big-photo"],
+      ["Original Pixel", "original"]
+    ],
+    "ducks": [
+      ["Wanted Poster", "draft-wanted-poster"],
+      ["Halftone", "draft-halftone"],
+      ["Bath Day", "draft-bath-day"],
+      ["Quack", "draft-quack"],
+      ["Original Pixel", "original"]
+    ],
+    "engravings": [
+      ["Gallery Wall", "draft-gallery-wall"],
+      ["Album Page", "draft-album-page"],
+      ["Museum Mice", "draft-museum-mice"],
+      ["Close-Up", "draft-close-up"],
+      ["Original Pixel", "original"]
+    ],
+    "fuel": [
+      ["Slot Machine", "draft-slot-machine"],
+      ["Pressed Paper", "draft-pressed-paper"],
+      ["Thirsty Car", "draft-thirsty-car"],
+      ["Price Board", "draft-price-board"],
+      ["Matchbox Label", "draft-matchbox-label"],
+      ["Night Servo", "draft-night-servo"],
+      ["Best Price", "draft-best-price"],
+      ["Original Pixel", "original"]
+    ],
+    "generative-art": [
+      ["Tiles", "draft-tiles"],
+      ["Flowing Lines", "draft-flowing-lines"],
+      ["Little Monsters", "draft-little-monsters"],
+      ["Bubbles", "draft-bubbles"],
+      ["Original Pixel", "original"]
+    ],
+    "ghibli-scenes": [
+      ["Film Strip", "draft-film-strip"],
+      ["Storybook", "draft-storybook"],
+      ["Soot Sprites", "draft-soot-sprites"],
+      ["Full Frame", "draft-full-frame"],
+      ["Original Pixel", "original"]
+    ],
+    "haiku": [
+      ["Paper Fan", "draft-paper-fan"],
+      ["Misty Hills", "draft-misty-hills"],
+      ["Frog on a Lily Pad", "draft-frog-on-a-lily-pad"],
+      ["Ink Scroll", "draft-ink-scroll"],
+      ["Sand Garden", "draft-sand-garden"],
+      ["Bird & Sun", "draft-bird-and-sun"],
+      ["Black Sun", "draft-black-sun"],
+      ["Original Pixel", "original"]
+    ],
+    "modern-art": [
+      ["Exhibition Poster", "draft-exhibition-poster"],
+      ["Framed", "draft-framed"],
+      ["Cat Painter", "draft-cat-painter"],
+      ["Title Block", "draft-title-block"],
+      ["Original Pixel", "original"]
+    ],
+    "network": [
+      ["Speedometer", "draft-speedometer"],
+      ["Engraved Globe", "draft-engraved-globe"],
+      ["Hopping Rabbit", "draft-hopping-rabbit"],
+      ["Vinyl Record", "draft-vinyl-record"],
+      ["Online", "draft-online"],
+      ["Original Pixel", "original"]
+    ],
+    "photo-of-the-day": [
+      ["Viewfinder", "draft-viewfinder"],
+      ["Magazine Cover", "draft-magazine-cover"],
+      ["Pegged Polaroid", "draft-pegged-polaroid"],
+      ["Big Picture", "draft-big-picture"],
+      ["Original Pixel", "original"]
+    ],
+    "places": [
+      ["Postcard", "draft-postcard"],
+      ["Old Atlas", "draft-old-atlas"],
+      ["Travelling Suitcase", "draft-travelling-suitcase"],
+      ["Somewhere", "draft-somewhere"],
+      ["Original Pixel", "original"]
+    ],
+    "planes-overhead": [
+      ["Luggage Tag", "draft-luggage-tag"],
+      ["Contour Map", "draft-contour-map"],
+      ["Friendly Jet", "draft-friendly-jet"],
+      ["Boarding Passes", "draft-boarding-passes"],
+      ["Silhouette", "draft-silhouette"],
+      ["Above the Rooftops", "draft-above-the-rooftops"],
+      ["From Where", "draft-from-where"],
+      ["Original Pixel", "original"]
+    ],
+    "pokemon": [
+      ["Trading Card", "draft-trading-card"],
+      ["Field Notes", "draft-field-notes"],
+      ["Pop Out", "draft-pop-out"],
+      ["Card & Number", "draft-card-and-number"],
+      ["Original Pixel", "original"]
+    ],
+    "rooms": [
+      ["Periodic Table", "draft-periodic-table"],
+      ["Shades of Warmth", "draft-shades-of-warmth"],
+      ["Happy Home", "draft-happy-home"],
+      ["Floor Plan", "draft-floor-plan"],
+      ["Playing Cards", "draft-playing-cards"],
+      ["Heat as Ink", "draft-heat-as-ink"],
+      ["Dollhouse", "draft-dollhouse"],
+      ["Diary", "draft-diary"],
+      ["Signs & Flip Clocks", "draft-signs-and-flip-clocks"],
+      ["Pixel Scene", "draft-pixel-scene"],
+      ["The House", "draft-the-house"],
+      ["Original Pixel", "original"]
+    ],
+    "services": [
+      ["Wobbly Tower", "draft-wobbly-tower"],
+      ["Pebbles", "draft-pebbles"],
+      ["Ducklings in a Row", "draft-ducklings-in-a-row"],
+      ["Printout", "draft-printout"],
+      ["Loud Dots", "draft-loud-dots"],
+      ["Heartbeat", "draft-heartbeat"],
+      ["Old Desktop", "draft-old-desktop"],
+      ["What's Down", "draft-whats-down"],
+      ["Original Pixel", "original"]
+    ],
+    "shopping-list": [
+      ["Soup Cans", "draft-soup-cans"],
+      ["Pencil & Paper", "draft-pencil-and-paper"],
+      ["Happy Groceries", "draft-happy-groceries"],
+      ["Receipt", "draft-receipt"],
+      ["Big Stripes", "draft-big-stripes"],
+      ["Crossword", "draft-crossword"],
+      ["Original Pixel", "original"]
+    ],
+    "sky": [
+      ["Visit the Moon", "draft-visit-the-moon"],
+      ["Dotted Moon", "draft-dotted-moon"],
+      ["Two Owls", "draft-two-owls"],
+      ["Star Chart", "draft-star-chart"],
+      ["Day & Night Dial", "draft-day-and-night-dial"],
+      ["Tarot Card", "draft-tarot-card"],
+      ["Moonrise", "draft-moonrise"],
+      ["Tonight", "draft-tonight"],
+      ["Original Pixel", "original"]
+    ],
+    "tv-quotes": [
+      ["Comic Burst", "draft-comic-burst"],
+      ["Silent Film", "draft-silent-film"],
+      ["Telly", "draft-telly"],
+      ["Quote First", "draft-quote-first"],
+      ["Original Pixel", "original"]
+    ],
+    "weather": [
+      ["Fish Tank", "draft-fish-tank"],
+      ["Rain on the Bridge", "draft-rain-on-the-bridge"],
+      ["Sad Cloud", "draft-sad-cloud"],
+      ["Front Page", "draft-front-page"],
+      ["Rain Lines", "draft-rain-lines"],
+      ["Umbrella", "draft-umbrella"],
+      ["Harbour in the Rain", "draft-harbour-in-the-rain"],
+      ["Diary", "draft-diary"],
+      ["Signs & Flip Clocks", "draft-signs-and-flip-clocks"],
+      ["Pixel Scene", "draft-pixel-scene"],
+      ["Take an Umbrella", "draft-take-an-umbrella"],
+      ["Original Pixel", "original"]
+    ],
+    "wildlife": [
+      ["Binoculars", "draft-binoculars"],
+      ["Field Guide", "draft-field-guide"],
+      ["Hello, I'm a Heron", "draft-hello-im-a-heron"],
+      ["Spotted", "draft-spotted"],
+      ["Original Pixel", "original"]
+    ],
+    "word-of-the-day": [
+      ["Letter Tiles", "draft-letter-tiles"],
+      ["Long Shadow", "draft-long-shadow"],
+      ["Caterpillar", "draft-caterpillar"],
+      ["Dictionary Page", "draft-dictionary-page"],
+      ["Cut in Half", "draft-cut-in-half"],
+      ["Eye Chart", "draft-eye-chart"],
+      ["Word & Meaning", "draft-word-and-meaning"],
+      ["Original Pixel", "original"]
+    ],
+    "xkcd": [
+      ["The Daily Funnies", "draft-the-daily-funnies"],
+      ["Blackboard", "draft-blackboard"],
+      ["Stick Figures", "draft-stick-figures"],
+      ["Just the Comic", "draft-just-the-comic"],
+      ["Original Pixel", "original"]
+    ],
+    "year-progress": [
+      ["Pencil Stub", "draft-pencil-stub"],
+      ["365 Greys", "draft-365-greys"],
+      ["Tortoise", "draft-tortoise"],
+      ["Sampler", "draft-sampler"],
+      ["Barcode", "draft-barcode"],
+      ["Tree Rings", "draft-tree-rings"],
+      ["The Climb", "draft-the-climb"],
+      ["Days Left", "draft-days-left"],
+      ["Original Pixel", "original"]
+    ]
+  },
+  "ideas": [
+    {
+      "slug": "idea-up-next",
+      "name": "Up Next",
+      "about": "The next episode of a show you follow"
+    },
+    {
+      "slug": "idea-whos-that",
+      "name": "Who's That Pokémon?",
+      "about": "A silhouette to guess, answered later"
+    },
+    {
+      "slug": "idea-on-this-day",
+      "name": "On This Day",
+      "about": "Your own photo from years ago"
+    },
+    {
+      "slug": "idea-vacuum",
+      "name": "Vacuum",
+      "about": "What the robot cleaned and which parts are due"
+    },
+    {
+      "slug": "idea-korean",
+      "name": "Korean",
+      "about": "A Korean word a day"
+    },
+    {
+      "slug": "idea-beach",
+      "name": "Beach",
+      "about": "Water quality, waves and UV"
+    },
+    {
+      "slug": "idea-cats-in-art",
+      "name": "Cats in Art",
+      "about": "A cat from a museum every day"
+    },
+    {
+      "slug": "idea-tarot",
+      "name": "Tarot",
+      "about": "A card for the day"
+    },
+    {
+      "slug": "idea-flower",
+      "name": "Flower",
+      "about": "A flower and its meaning"
+    },
+    {
+      "slug": "idea-book-cover",
+      "name": "Book Cover",
+      "about": "A classic cover every day"
+    },
+    {
+      "slug": "idea-k-pop",
+      "name": "K-Pop",
+      "about": "The most played songs in Korea"
+    },
+    {
+      "slug": "idea-countdown",
+      "name": "Countdown",
+      "about": "Days until what you look forward to"
+    },
+    {
+      "slug": "idea-biltong",
+      "name": "Biltong",
+      "about": "How dry the batch in the box is"
+    },
+    {
+      "slug": "idea-power",
+      "name": "Power",
+      "about": "The bill so far and what used the most"
+    },
+    {
+      "slug": "idea-leaving",
+      "name": "Leaving",
+      "about": "When to walk out of the door"
+    },
+    {
+      "slug": "idea-dinner",
+      "name": "Dinner",
+      "about": "An idea for tonight"
+    },
+    {
+      "slug": "idea-in-season",
+      "name": "In Season",
+      "about": "Fruit and vegetables at their best"
+    },
+    {
+      "slug": "idea-chess",
+      "name": "Chess",
+      "about": "A puzzle a day"
+    },
+    {
+      "slug": "idea-launch",
+      "name": "Launch",
+      "about": "The next rocket launch"
+    },
+    {
+      "slug": "idea-free-games",
+      "name": "Free Games",
+      "about": "What is free to keep this week"
+    },
+    {
+      "slug": "idea-what-to-play",
+      "name": "What to Play",
+      "about": "A game from your own library"
+    },
+    {
+      "slug": "idea-read-later",
+      "name": "Read Later",
+      "about": "An article you saved and forgot"
+    },
+    {
+      "slug": "idea-dream",
+      "name": "Dream",
+      "about": "A strange old picture every day"
+    },
+    {
+      "slug": "idea-puzzle",
+      "name": "Puzzle",
+      "about": "A picture puzzle, answered tomorrow"
+    }
+  ]
+}
