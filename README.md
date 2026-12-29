@@ -51,7 +51,6 @@ installed one.
 | [Services](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/services.zip)                 | Uptime checks and cluster health           | Gatus and Prometheus                              |
 | [Shopping List](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/shopping-list.zip)       | Open shopping list items                   | Home Assistant                                    |
 | [Sky](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/sky.zip)                           | Moon, sun and tides                        | Location                                          |
-| [Today](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/today.zip)                       | Headlines, unread counts and the day ahead | Today                                             |
 | [TV Quotes](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/tv-quotes.zip)               | The Simpsons and The Office                |                                                   |
 | [Weather](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/weather.zip)                   | Current weather and forecast               | Location                                          |
 | [Wildlife](https://github.com/maxexcloo/trmnl-recipes/releases/download/recipes/wildlife.zip)                 | Recent sightings nearby                    | Location                                          |
