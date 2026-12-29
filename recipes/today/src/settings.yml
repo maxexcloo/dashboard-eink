@@ -1,0 +1,23 @@
+id: 83d39dd8-56fc-414d-b450-a6a64e9d7790
+name: Today
+strategy: polling
+refresh_interval: 30
+no_screen_padding: "yes"
+polling_url: "{{ today_url }}/api/briefing"
+polling_verb: get
+custom_fields:
+  - keyname: style
+    name: Style
+    field_type: select
+    multiple: true
+    description: Tick several for a random one on each refresh.
+    options:
+      - Front Page: front-page
+      - Briefing: briefing
+      - Morning Edition: edition
+    default: edit
+  - keyname: today_url
+    name: Today URL
+    field_type: url
+    description: Address that needs no sign-in.
+    placeholder: http://today.example.com:8080
