@@ -10,6 +10,8 @@ Public recipes for Kuroshiro and TRMNL. Follow `STYLE.md` for every recipe.
 - `src/shared.liquid` links to the root `shared.liquid`, and some
   `src/transform.js` files link to `home-assistant.js`. `mise run build` resolves
   the links, so import the zips rather than running `trmnlp push`.
+- Kuroshiro refuses updates over 100 KiB, so the build minifies and compresses
+  `shared.liquid`, and fails if a recipe is still too large. Keep the source readable.
 - A recipe's `name` never changes: `mise run upload` finds the installed copy in
   Kuroshiro by it.
 - Kuroshiro sends a recipe's headers to every URL it polls, so never mix Home
