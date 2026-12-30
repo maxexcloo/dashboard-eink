@@ -57,7 +57,7 @@ pixels in a few even greys, and picks interface greys from the same set.
 ## Markup
 
 ```liquid
-<main class="poster" data-style="{{ trmnl.plugin_settings.custom_fields_values.style | default: 'line' }}" data-art="rain">
+<main class="poster" data-style="{{ trmnl.plugin_settings.custom_fields_values.style | default: 'line' | json | escape }}" data-art="rain">
   <p class="kick">Sydney</p>
   <h1 class="big">17°</h1>
   <p class="sub">Drizzle</p>
