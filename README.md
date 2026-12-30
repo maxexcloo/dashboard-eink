@@ -74,6 +74,10 @@ mise run gallery weather  # draw every design into dist/gallery; leave out the r
 mise run upload weather   # update Kuroshiro; set KUROSHIRO_URL to an address that needs no sign-in
 ```
 
+`mise run upload` makes unauthenticated HTTP requests to `KUROSHIRO_URL`. If
+Kuroshiro sits behind an auth proxy such as oauth2-proxy, use an internal or
+port-forwarded address that bypasses the proxy.
+
 Pick a screen size in the preview. Recipes that need your own services preview
 with the sample data in their `.trmnlp.yml`.
 
