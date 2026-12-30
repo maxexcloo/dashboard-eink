@@ -43,6 +43,10 @@ jobs:
           persist-credentials: false
       - name: Set Up Shared Tools & Tasks
         uses: maxexcloo/dotfiles/.github/actions/mise@main
+        with:
+          base-tools: false
+          # Esbuild installs and runs on Node.
+          tools: node npm:esbuild python yq
       # Unchanged recipes are kept from the last build; a manual run draws them all.
       - name: Restore Gallery
         if: github.event_name == 'push'
