@@ -1,4 +1,4 @@
-// The planes in the air, nearest first; the closest three get a route by callsign (adsbdb, keyless).
+// The planes in the air, nearest first; the closest two get a route by callsign (adsbdb, keyless).
 async function run(input) {
   const [lat, lon] = input.trmnl.plugin_settings.custom_fields_values.location
     .split(",")
@@ -16,7 +16,7 @@ async function run(input) {
     }))
     .sort((a, b) => a.km - b.km);
   // The sandbox runs fetches one at a time (~1 s each) within a 5 s limit.
-  for (const plane of planes.slice(0, 3)) {
+  for (const plane of planes.slice(0, 2)) {
     try {
       const res = await fetch(
         "https://api.adsbdb.com/v0/callsign/" + encodeURIComponent(plane.call),
