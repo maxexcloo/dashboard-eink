@@ -218,7 +218,7 @@
 .poster.num .few .row { flex: 1; border: 0; flex-direction: column; align-items: flex-start; gap: 0; height: auto !important }
 .poster.num .few .row b { flex: none; max-width: 100%; font-size: 52px; color: var(--dim) }
 .poster.num .few .row i { max-width: 100%; font-size: 92px; line-height: 96px }
-.poster.grain.word .big { left: 40px; right: 40px; top: 100px; height: 236px; font-size: 170px; line-height: 0.98; color: #fff; display: block; align-items: flex-end }
+.poster.grain.word .big { left: 40px; right: 40px; top: 100px; height: 236px; font-size: 170px; line-height: 0.98; color: #fff; display: block }
 .poster.grain.word .sub { left: 44px; right: 44px; top: 342px; height: 74px; line-height: 70px; font-size: 58px; color: #fff }
 .poster.grain.norows .art { height: 100% }
 .poster.grain.text .body { left: 44px; right: 44px; top: 120px; height: 450px; font-size: 112px; line-height: 1.08; color: #fff; display: flex; flex-direction: column; justify-content: flex-end }
@@ -1058,7 +1058,7 @@ const addArt = async (box, w, h, name, key, { dark, cap, half }) => {
   else if (style === "op" || style === "ink") {
     const canvas = document.createElement("canvas"), [cw, ch] = [box.clientWidth, box.clientHeight];
     box.append(canvas);
-    if (style === "op") { sharp(canvas, cw, ch); stripes(canvas, cw, ch, half ? one(".t", half) : has("info") ? one(".big") : null, half && dark); }
+    if (style === "op") stripes(canvas, cw, ch, half ? one(".t", half) : has("info") ? one(".big") : null, half && dark);
     else if (half || has("num")) brush(canvas, cw, ch, key); else mountains(canvas, cw, ch, key, has("text") ? 0.12 : 0.34);
   }
   else if (style === "geo") box.innerHTML = tiles(w, h, h === 156 ? 78 : 117, hash(key), dark);
@@ -1159,7 +1159,7 @@ const trim = (rows, room) => {
   return counted ? [...shown, { name: `+${rows.slice(shown.length).filter((row) => !row.head).length} more`, value: "", head: true }] : shown;
 };
 const tools = {
-  W, H, levels, grey, hash, random, line, block, width, trim, fetchPhoto,
+  W, H, levels, grey, hash, random, line, block, width, fetchPhoto,
   // A photo filling w × h, printed and dithered at the panel's own pixels.
   photo: (photo, x, y, w, h) => { const canvas = document.createElement("canvas"); print(canvas, photo, w, h); return canvasImage(canvas, x, y, w, h); },
   // A dithered drawing: tone(x, y) gives 0 (black) to 1 (white).
