@@ -74,7 +74,7 @@ def main():
     shared = pack(Path("shared.liquid").read_text())
     styles = shared_styles(Path("STYLE.md").read_text())
     sizes = {}
-    for recipe in sorted(Path("recipes").iterdir()):
+    for recipe in sorted(path for path in Path("recipes").iterdir() if path.is_dir()):
         target = dist / f"{recipe.name}.zip"
         build(recipe, target, shared, styles)
         sizes[recipe.name] = len(upload.body(upload.read(target)[1]))

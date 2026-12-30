@@ -1,6 +1,6 @@
 [tools]
-"npm:esbuild" = "latest"
-oxlint = "latest"
+"npm:esbuild" = "0.28.2"
+oxlint = "1.100.0"
 
 # Checks
 [tasks.check]

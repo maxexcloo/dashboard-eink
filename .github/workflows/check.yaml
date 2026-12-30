@@ -26,7 +26,8 @@ jobs:
       - name: Set Up Shared Tools & Tasks
         uses: maxexcloo/dotfiles/.github/actions/mise@main
         with:
-          tools: npm:esbuild oxlint python ruff yq
+          project-tools: true
+          tools: python ruff yq
       - name: Run Checks
         run: mise run check
       - name: Build Recipes
