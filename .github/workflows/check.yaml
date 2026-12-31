@@ -30,8 +30,8 @@ jobs:
           tools: python ruff yq
       - name: Run Checks
         run: mise run check
-      - name: Build Recipes
-        run: mise run build
+      - name: Build Recipes & Check They Draw The Same Packed
+        run: mise run test:packed
       - name: Upload Recipes
         uses: actions/upload-artifact@v7
         with:

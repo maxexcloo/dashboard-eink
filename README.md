@@ -70,6 +70,7 @@ and Podman or Docker.
 ```sh
 mise run preview weather  # live preview with trmnlp on http://localhost:4567
 mise run build            # build every zip into dist/
+mise run test:packed      # check that compressed zips draw the same as the readable source
 mise run gallery weather  # draw every design into dist/gallery; leave out the recipe for all
 mise run upload weather   # update Kuroshiro; set KUROSHIRO_URL to an address that needs no sign-in
 ```
