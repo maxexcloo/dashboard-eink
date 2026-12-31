@@ -1,4 +1,4 @@
-# TRMNL Recipes
+# Dashboard E-Ink
 
 E-paper recipes for [Kuroshiro](https://github.com/usetrmnl/kuroshiro), the
 self-hosted TRMNL server.
