@@ -2,6 +2,10 @@
 "npm:esbuild" = "0.28.2"
 oxlint = "1.100.0"
 
+[vars]
+# renovate: datasource=docker depName=docker.io/trmnl/trmnlp
+trmnlp = "docker.io/trmnl/trmnlp:v0.35.7"
+
 # Checks
 [tasks.check]
 depends = [
@@ -21,6 +25,16 @@ run = "python -B scripts/check_recipes.py"
 description = "Lint The Scripts Inside Templates & Pages"
 run = "python -B scripts/check_scripts.py"
 
+[tasks."test:packed"]
+depends = ["build"]
+description = "Check That Compressed Recipes Draw The Same"
+run = '''
+engine=$(command -v podman || command -v docker)
+# As in the gallery, the default Home Assistant address fails at once instead of timing out.
+"$engine" run --rm --init --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --security-opt label=disable --volume "$PWD:/repo:ro" --workdir /repo --entrypoint ruby \
+  {{vars.trmnlp}} tests/packed.rb
+'''
+
 # Operations
 [tasks.build]
 description = "Build An Importable Zip Of Every Recipe"
@@ -38,7 +52,7 @@ cp -R gallery/earlier dist/gallery/earlier
 engine=$(command -v podman || command -v docker)
 # Recipes draw sample data, so requests to the default Home Assistant address fail at once instead of timing out.
 "$engine" run --rm --init --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --security-opt label=disable --volume "$PWD:/repo" --workdir /repo --entrypoint ruby \
-  docker.io/trmnl/trmnlp gallery/build.rb ${usage_recipe:-}
+  {{vars.trmnlp}} gallery/build.rb ${usage_recipe:-}
 '''
 
 [tasks.preview]
@@ -48,7 +62,7 @@ run = '''
 engine=$(command -v podman || command -v docker)
 # As in the gallery, the default Home Assistant address fails at once instead of timing out.
 "$engine" run --rm --init --interactive --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --publish 127.0.0.1:4567:4567 --security-opt label=disable \
-  --volume "$PWD:/repo" --workdir "/repo/recipes/$usage_recipe" docker.io/trmnl/trmnlp serve
+  --volume "$PWD:/repo" --workdir "/repo/recipes/$usage_recipe" {{vars.trmnlp}} serve
 '''
 
 [tasks.upload]
