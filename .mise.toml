@@ -18,7 +18,7 @@ depends = [
 description = "Run All Checks"
 
 [tasks."check:recipes"]
-description = "Check Recipe Scripts, Symlinks, IDs & README Links"
+description = "Check Recipe Scripts, Symlinks, IDs, README Links & Earlier Designs"
 run = "python -B scripts/check_recipes.py"
 
 [tasks."check:scripts"]
@@ -46,9 +46,13 @@ description = "Draw Every Design & Build The Gallery In dist/gallery"
 usage = 'arg "[recipe]" var=#true help="Only these recipes"'
 run = '''
 # Pictures of designs that are not built.
+archive=$(mktemp)
+trap 'rm -f "$archive"' EXIT
+curl --fail --location --no-progress-meter --output "$archive" --retry 3 https://github.com/maxexcloo/trmnl-recipes/releases/download/gallery-earlier/earlier.tar.gz
 rm -rf dist/gallery/earlier
-mkdir -p dist/gallery
-cp -R gallery/earlier dist/gallery/earlier
+mkdir -p dist/gallery/earlier
+tar -xzf "$archive" -C dist/gallery/earlier
+cp gallery/earlier/index.json dist/gallery/earlier/index.json
 engine=$(command -v podman || command -v docker)
 # Recipes draw sample data, so requests to the default Home Assistant address fail at once instead of timing out.
 "$engine" run --rm --init --add-host homeassistant.local:127.0.0.1 --add-host homeassistant.local:::1 --security-opt label=disable --volume "$PWD:/repo" --workdir /repo --entrypoint ruby \
