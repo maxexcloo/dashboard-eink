@@ -111,6 +111,12 @@ recipe's own designs; `mise run build` puts the styles above in front of them:
 ## Earlier Designs
 
 The gallery also shows first drafts, the original look and ideas for new recipes. These
-are only pictures, kept in `gallery/earlier` with an `index.json` of their names, and
-are not in any recipe's `style` options. When one gets built, add it as
-a recipe's own design and remove its pictures there.
+are only pictures, and are not in any recipe's `style` options. Their names are in
+`gallery/earlier/index.json`; the pictures are in `earlier.tar.gz` on the
+`gallery-earlier` release, as `<recipe or idea>/<key>-<width>x<height>.webp`, and
+`mise run gallery` downloads them. To add some, upload a new archive before merging
+their names.
+
+When one gets built, add it as a recipe's own design and remove its name from
+`index.json`, which `mise run check` enforces for drafts. Its pictures can stay in the
+archive until the next upload.
