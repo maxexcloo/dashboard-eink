@@ -24,7 +24,8 @@
   <p class="sub">Today or tomorrow</p>{% endif %}
   <div class="rows" data-count>
     {% for day in (0..1) %}{% assign headed = false %}{% assign midnight = today %}{% if day == 1 %}{% assign midnight = tomorrow %}{% endif %}{% for line in events %}{% assign f = line | split: '~' %}{% assign start = f[0] | plus: 0 %}{% assign end = f[3] | plus: 0 %}
-      {% if line != hero_line and day == 0 and start < tomorrow and end > now or line != hero_line and day == 1 and start >= tomorrow and start < next_day %}
+      {% assign show = false %}{% if day == 0 and start < tomorrow and end > now %}{% assign show = true %}{% elsif day == 1 and start >= tomorrow and start < next_day %}{% assign show = true %}{% endif %}
+      {% if show and line != hero_line %}
         {% if day == 1 and later != true and headed == false %}{% assign headed = true %}<p class="row head"><b>Tomorrow</b></p>{% endif %}
         <p class="row" data-day="{{ day }}" data-from="{{ start | minus: midnight | divided_by: 60 }}" data-to="{{ end | minus: midnight | divided_by: 60 }}" data-who="{{ f[2] | escape }}"><b>{{ f[1] | escape }}</b><i>{% if f[4] == 'day' or start < today %}All Day{% else %}{{ start | date: '%H:%M' }}{% endif %}</i></p>{% endif %}
     {% endfor %}{% endfor %}
