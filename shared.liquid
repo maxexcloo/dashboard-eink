@@ -808,7 +808,7 @@ const pattern = (seed) => {
   if (style === "grain") { glow(canvas, W, H, ["a", "places", "year", "fuel"][seed % 4] + seed); return; }
   if (style === "op") { stripes(canvas, W, H); return; }
   if (style === "ink") { mountains(canvas, W, H, "a" + seed, 0.28); return; }
-  const drawn = { route: () => full(metro(0, 0, W, H, seed * 31, 9)), lino: () => woodcut(W, H, "", seed * 31), ticket: () => barcode(W, H, "a" + seed), plan: () => blueprint(W, H, ["planes", "city", "wave", "sky", "services"][seed % 5], W / 2 - 250, 101, 500) }[style];
+  const drawn = { route: () => full(metro(0, 0, W, H, seed * 31, 9)), lino: () => woodcut(W, H, "", seed * 31), ticket: () => barcode(W, H, "a" + seed), plan: () => blueprint(W, H, ["planes", "rooms", "wave", "sky", "services"][seed % 5], W / 2 - 250, 101, 500) }[style];
   if (drawn) { poster.innerHTML = drawn(); return; }
   g.scale(scale, scale);
   g.lineCap = "round";
