@@ -17,7 +17,7 @@ LARGEST_UPDATE = 100 * 1024 - 4096
 SHARED = re.compile(r"<style>\n(.*?)</style>\n(<script>.*?</script>\n)<script type=\"module\">\n(.*?)</script>\n", re.DOTALL)
 UNPACK = """<style class="packed"></style>
 {first}<script type="module">
-// The styles and script of shared.liquid, minified and compressed by `mise run build`: https://github.com/maxexcloo/trmnl-recipes
+// The styles and script of shared.liquid, minified and compressed by `mise run build`: https://github.com/maxexcloo/dashboard-eink
 const packed = Uint8Array.from(atob("{packed}"), (c) => c.charCodeAt(0));
 const [css, js] = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).json();
 document.querySelector("style.packed").textContent = css;

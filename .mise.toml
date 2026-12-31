@@ -48,7 +48,7 @@ run = '''
 # Pictures of designs that are not built.
 archive=$(mktemp)
 trap 'rm -f "$archive"' EXIT
-curl --fail --location --no-progress-meter --output "$archive" --retry 3 https://github.com/maxexcloo/trmnl-recipes/releases/download/gallery-earlier/earlier.tar.gz
+curl --fail --location --no-progress-meter --output "$archive" --retry 3 https://github.com/maxexcloo/dashboard-eink/releases/download/gallery-earlier/earlier.tar.gz
 rm -rf dist/gallery/earlier
 mkdir -p dist/gallery/earlier
 tar -xzf "$archive" -C dist/gallery/earlier
